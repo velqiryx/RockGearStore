@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RockGear Audio — Modern Guitar & Studio Store | Prague</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Тёмно-синие переливающиеся «реки» с нотами и инструментами по бокам -->
+    <div class="river river-left">
+        <div class="river-stream">
+            <span>♪</span><span>🎸</span><span>♫</span><span>🎛️</span><span>♩</span><span>🎧</span><span>♬</span><span>⚡</span>
+            <span>♪</span><span>🎸</span><span>♫</span><span>🎛️</span><span>♩</span><span>🎧</span><span>♬</span><span>⚡</span>
+        </div>
+    </div>
+
+    <div class="river river-right">
+        <div class="river-stream reverse">
+            <span>♬</span><span>🎹</span><span>♪</span><span>🔊</span><span>♫</span><span>🎸</span><span>♩</span><span>🎚️</span>
+            <span>♬</span><span>🎹</span><span>♪</span><span>🔊</span><span>♫</span><span>🎸</span><span>♩</span><span>🎚️</span>
+        </div>
+    </div>
+
+    <!-- Плавающая тёмная стеклянная шапка -->
+    <header class="floating-nav">
+        <div class="logo">ROCKGEAR<span>.</span></div>
+        <nav class="nav-links">
+            <a href="#rig-builder">Rig Builder</a>
+            <a href="#catalog">Catalog</a>
+            <a href="https://github.io" class="portfolio-link">Portfolio ↗</a>
+        </nav>
+        <button id="cart-toggle" class="cart-pill">
+            <span>Bag</span>
+            <span class="badge-count" id="cart-count">0</span>
+        </button>
+    </header>
+
+    <main class="container">
+        <!-- Первый экран -->
+        <section class="hero-stage">
+            <div class="hero-glow"></div>
+            <div class="hero-left">
+                <div class="status-tag">
+                    <span class="dot"></span> PRAGUE SHOWROOM • CUSTOM SHOP
+                </div>
+                <h1>Engineered for<br><span>Pure Analog Tone.</span></h1>
+                <p>Precision guitars, boutique tube amplifiers, and studio hardware calibrated by audio engineers.</p>
+                <div class="hero-actions">
+                    <a href="#rig-builder" class="btn-orange">Build Custom Rig ↓</a>
+                    <button id="tone-test-btn" class="btn-glass">▶ Test Amp Tone</button>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="bundle-card">
+                    <div class="bundle-top">
+                        <span class="mono-tag">BUNDLE // −10%</span>
+                        <div class="eq-bars" id="eq-bars">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <h3>Prague Shredder Pack</h3>
+                    <p>VOID Stratocaster + StageMaster 40W Tube + Overdrive OD-9</p>
+                    <div class="bundle-footer">
+                        <div>
+                            <span class="strike">1 820 €</span>
+                            <strong class="bundle-price">1 638 €</strong>
+                        </div>
+                        <button class="btn-white" id="add-featured-bundle">Add Pack +</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Конструктор сетапа на дымчатом стекле -->
+        <section id="rig-builder" class="rig-panel">
+            <div class="panel-header">
+                <div>
+                    <span class="mono-sub">INTERACTIVE CONFIGURATOR</span>
+                    <h2>Custom Rig Builder</h2>
+                </div>
+                <div class="rig-checkout">
+                    <div class="total-info">
+                        <span>Bundle Price (−10%)</span>
+                        <strong id="rig-total">1 638 €</strong>
+                    </div>
+                    <button id="add-rig-btn" class="btn-orange">Add Rig to Bag</button>
+                </div>
+            </div>
+
+            <div class="rig-grid">
+                <div class="rig-col" data-slot="guitar">
+                    <div class="col-title">01 // INSTRUMENT</div>
+                    <button class="rig-card active" data-name="VOID Stratocaster Pro" data-price="1290">
+                        <div class="led"></div>
+                        <div>
+                            <strong>VOID Stratocaster Pro</strong>
+                            <span>EMG 81/85 • Floyd Rose • 1 290 €</span>
+                        </div>
+                    </button>
+                    <button class="rig-card" data-name="Sunburst Les Paul Custom" data-price="1450">
+                        <div class="led"></div>
+                        <div>
+                            <strong>Sunburst Les Paul Custom</strong>
+                            <span>Alnico V PAF • Mahogany • 1 450 €</span>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="rig-col" data-slot="amp">
+                    <div class="col-title">02 // AMPLIFIER</div>
+                    <button class="rig-card active" data-name="StageMaster 40W Combo" data-price="390">
+                        <div class="led"></div>
+                        <div>
+                            <strong>StageMaster 40W Combo</strong>
+                            <span>All-Tube • 12" Celestion • 390 €</span>
+                        </div>
+                    </button>
+                    <button class="rig-card" data-name="Spark Studio 20W" data-price="260">
+                        <div class="led"></div>
+                        <div>
+                            <strong>Spark Studio 20W</strong>
+                            <span>Desktop Modeling • USB • 260 €</span>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="rig-col" data-slot="pedal">
+                    <div class="col-title">03 // DRIVE & FX</div>
+                    <button class="rig-card active" data-name="Analog Overdrive OD-9" data-price="140">
+                        <div class="led"></div>
+                        <div>
+                            <strong>Analog Overdrive OD-9</strong>
+                            <span>Warm Tube Saturation • 140 €</span>
+                        </div>
+                    </button>
+                    <button class="rig-card" data-name="EchoSpace Stereo Delay" data-price="175">
+                        <div class="led"></div>
+                        <div>
+                            <strong>EchoSpace Stereo Delay</strong>
+                            <span>Tap Tempo • Reverb • 175 €</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Каталог товаров -->
+        <section id="catalog" class="catalog">
+            <div class="catalog-top">
+                <h2>Studio & Stage Gear</h2>
+                <div class="filter-bar" id="cat-tabs">
+                    <button class="tab active" data-filter="all">All Gear</button>
+                    <button class="tab" data-filter="guitar">Guitars</button>
+                    <button class="tab" data-filter="amp">Amps</button>
+                    <button class="tab" data-filter="pedal">Pedals & Studio</button>
+                </div>
+            </div>
+
+            <div class="products-grid" id="products-grid">
+                <article class="product" data-cat="guitar">
+                    <div class="product-visual">
+                        <span class="chip">GUITAR</span>
+                        <svg viewBox="0 0 200 90"><path d="M35,45 C27,25 52,18 68,32 C78,40 88,36 95,30 L165,30 L176,24 L176,42 L165,36 L95,36 C88,44 78,52 68,60 C52,74 27,67 35,45 Z" fill="#38bdf8"/><line x1="45" y1="41" x2="170" y2="32" stroke="#fff" stroke-width="1.2"/><line x1="45" y1="45" x2="170" y2="34" stroke="#fff" stroke-width="1.2"/></svg>
+                    </div>
+                    <div class="product-info">
+                        <div class="title-row">
+                            <h3>VOID Stratocaster Pro</h3>
+                            <span class="price">1 290 €</span>
+                        </div>
+                        <p>Mahogany body, 24 jumbo stainless frets, Floyd Rose & active EMG pickups.</p>
+                        <button class="add-btn" data-name="VOID Stratocaster Pro" data-price="1290">Add to Bag +</button>
+                    </div>
+                </article>
+
+                <article class="product" data-cat="amp">
+                    <div class="product-visual">
+                        <span class="chip">AMPLIFIER</span>
+                        <svg viewBox="0 0 200 90"><rect x="45" y="16" width="110" height="58" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/><rect x="53" y="24" width="94" height="12" rx="2" fill="#f97316"/><circle cx="64" cy="30" r="2.5" fill="#fff"/><circle cx="75" cy="30" r="2.5" fill="#fff"/><circle cx="86" cy="30" r="2.5" fill="#fff"/><rect x="53" y="40" width="94" height="26" rx="3" fill="#0f172a"/></svg>
+                    </div>
+                    <div class="product-info">
+                        <div class="title-row">
+                            <h3>StageMaster 40W Combo</h3>
+                            <span class="price">390 €</span>
+                        </div>
+                        <p>12" Celestion speaker, dual clean/overdrive channels, analog spring reverb.</p>
+                        <button class="add-btn" data-name="StageMaster 40W Combo" data-price="390">Add to Bag +</button>
+                    </div>
+                </article>
+
+                <article class="product" data-cat="pedal">
+                    <div class="product-visual">
+                        <span class="chip">PEDAL</span>
+                        <svg viewBox="0 0 200 90"><rect x="74" y="14" width="52" height="62" rx="10" fill="#f97316"/><circle cx="88" cy="28" r="4" fill="#fff"/><circle cx="112" cy="28" r="4" fill="#fff"/><circle cx="100" cy="56" r="6" fill="#0f172a"/></svg>
+                    </div>
+                    <div class="product-info">
+                        <div class="title-row">
+                            <h3>Analog Overdrive OD-9</h3>
+                            <span class="price">140 €</span>
+                        </div>
+                        <p>Warm tube-style saturation, mid-boost toggle, true bypass aluminum chassis.</p>
+                        <button class="add-btn" data-name="Analog Overdrive OD-9" data-price="140">Add to Bag +</button>
+                    </div>
+                </article>
+
+                <article class="product" data-cat="pedal">
+                    <div class="product-visual">
+                        <span class="chip">INTERFACE</span>
+                        <svg viewBox="0 0 200 90"><rect x="48" y="26" width="104" height="38" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/><circle cx="70" cy="45" r="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><circle cx="96" cy="45" r="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><circle cx="132" cy="45" r="6" fill="#f97316"/></svg>
+                    </div>
+                    <div class="product-info">
+                        <div class="title-row">
+                            <h3>Volt 24-Bit Interface</h3>
+                            <span class="price">185 €</span>
+                        </div>
+                        <p>Zero-latency guitar tracking, Hi-Z instrument preamp, USB-C bus powered.</p>
+                        <button class="add-btn" data-name="Volt 24-Bit Interface" data-price="185">Add to Bag +</button>
+                    </div>
+                </article>
+
+                <article class="product" data-cat="pedal">
+                    <div class="product-visual">
+                        <span class="chip">STUDIO</span>
+                        <svg viewBox="0 0 200 90"><path d="M68,52 C68,26 132,26 132,52" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/><rect x="60" y="46" width="14" height="24" rx="6" fill="#38bdf8"/><rect x="126" y="46" width="14" height="24" rx="6" fill="#38bdf8"/></svg>
+                    </div>
+                    <div class="product-info">
+                        <div class="title-row">
+                            <h3>Monitor Headphones Pro</h3>
+                            <span class="price">155 €</span>
+                        </div>
+                        <p>Closed-back 50mm neodymium drivers for silent late-night shredding.</p>
+                        <button class="add-btn" data-name="Monitor Headphones Pro" data-price="155">Add to Bag +</button>
+                    </div>
+                </article>
+
+                <article class="product" data-cat="guitar">
+                    <div class="product-visual">
+                        <span class="chip">GUITAR</span>
+                        <svg viewBox="0 0 200 90"><path d="M35,45 C28,22 60,20 74,35 C82,42 90,36 95,30 L165,30 L176,24 L176,42 L165,36 L95,36 C88,50 76,72 52,70 C34,68 30,55 35,45 Z" fill="#f97316"/><line x1="45" y1="41" x2="170" y2="32" stroke="#fff" stroke-width="1.2"/><line x1="45" y1="45" x2="170" y2="34" stroke="#fff" stroke-width="1.2"/></svg>
+                    </div>
+                    <div class="product-info">
+                        <div class="title-row">
+                            <h3>Sunburst Les Paul Custom</h3>
+                            <span class="price">1 450 €</span>
+                        </div>
+                        <p>Carved flame maple top, Alnico V humbuckers, warm classic rock sustain.</p>
+                        <button class="add-btn" data-name="Sunburst Les Paul Custom" data-price="1450">Add to Bag +</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Выезжающая тёмная корзина -->
+    <aside class="drawer" id="cart-drawer">
+        <div class="drawer-head">
+            <h3>Your Bag</h3>
+            <button id="close-cart" class="close-btn">✕</button>
+        </div>
+        <ul class="bag-list" id="bag-list">
+            <li class="empty">Your bag is currently empty.</li>
+        </ul>
+        <div class="drawer-foot">
+            <div class="sum-row">
+                <span>Total</span>
+                <strong id="bag-total">0 €</strong>
+            </div>
+            <a id="tg-order-btn" href="https://t.me" target="_blank" class="btn-orange full">Order via Telegram →</a>
+        </div>
+    </aside>
+
+    <script src="script.js"></script>
+</body>
+</html>
